@@ -1025,43 +1025,50 @@ html.has-cursor .reel__frame:hover .reel__play {
   color: var(--felt-gray);
 }
 
-.stats {
+.about__aside {
+  display: grid;
+  gap: 40px;
+}
+
+.facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   border-top: 1px solid var(--line);
 }
 
-.stat {
-  padding: 22px 0 26px;
+.facts > div {
+  padding: 20px 0 24px;
   border-bottom: 1px solid var(--line);
 }
 
-.stat:nth-child(odd) {
+.facts > div:nth-child(odd) {
   padding-right: 20px;
   border-right: 1px solid var(--line);
 }
 
-.stat:nth-child(even) {
+.facts > div:nth-child(even) {
   padding-left: 24px;
 }
 
-.stat dd {
-  margin-top: 14px;
-  font-size: clamp(44px, 5vw, 72px);
+.facts dd {
+  margin-top: 12px;
+  font-size: clamp(24px, 2.4vw, 34px);
   font-weight: var(--w-whisper);
-  line-height: 1;
-  letter-spacing: -0.05em;
-  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
   background: var(--chrome);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-.stat sup {
-  margin-left: 4px;
-  font-size: 0.4em;
-  vertical-align: top;
+.about__aside .tools {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
 }
 
 .tools {

@@ -352,6 +352,10 @@
   color: var(--silver-200);
 }
 
+.player__to-work {
+  margin-top: 8px;
+}
+
 .player__note code {
   padding: 2px 7px;
   background: rgba(255, 255, 255, 0.09);

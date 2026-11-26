@@ -86,6 +86,16 @@
   });
   btnClose.addEventListener('click', close);
 
+  // showreel pas encore en ligne : on renvoie vers les projets
+  var toWork = qs('[data-player-to-work]', player);
+  if (toWork) {
+    toWork.addEventListener('click', function () {
+      close();
+      var target = qs('#travaux');
+      if (target && Site.scroll) setTimeout(function () { Site.scroll.scrollTo(target); }, 60);
+    });
+  }
+
   /* ---- Contrôles --------------------------------------------------------------- */
   function toggle() {
     if (!video.getAttribute('src')) return;

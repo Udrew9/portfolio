@@ -111,12 +111,34 @@
     qsa('[data-copy-email]').forEach(function (b) { b.setAttribute('data-copy', email); });
   }
 
-  /* ---- Divers ------------------------------------------------------------------ */
-  // les liens externes vides (#) de la démo ne doivent pas remonter en haut
-  qsa('.socials a[href="#"]').forEach(function (a) {
-    a.addEventListener('click', function (e) {
-      e.preventDefault();
-      Site.toast('Ajoutez votre lien dans index.html');
-    });
+  /* ---- Réseaux sociaux (renseignés dans content.js) ------------------------------ */
+  var socialsEl = qs('[data-socials]');
+  var socials = ((window.SITE_CONTENT && window.SITE_CONTENT.socials) || []).filter(function (s) {
+    return s && s.label && /^https?:\/\//.test(s.url || '');
   });
+  if (socialsEl && socials.length) {
+    var SVG_NS = 'http://www.w3.org/2000/svg';
+    socials.forEach(function (s) {
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.className = 'arrow-link';
+      a.href = s.url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = s.label + ' ';
+      var svg = document.createElementNS(SVG_NS, 'svg');
+      svg.setAttribute('viewBox', '0 0 16 16');
+      svg.setAttribute('aria-hidden', 'true');
+      var path = document.createElementNS(SVG_NS, 'path');
+      path.setAttribute('d', 'M4 12 12 4M5 4h7v7');
+      path.setAttribute('fill', 'none');
+      path.setAttribute('stroke', 'currentColor');
+      path.setAttribute('stroke-width', '1.2');
+      svg.appendChild(path);
+      a.appendChild(svg);
+      li.appendChild(a);
+      socialsEl.appendChild(li);
+    });
+    socialsEl.hidden = false;
+  }
 })();

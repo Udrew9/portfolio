@@ -269,7 +269,7 @@
       poster: a.poster,
       video: a.video,
       embed: a.embed,
-      summary: a.summary || 'Projet d’archive. Ajoutez un résumé, des images et des crédits dans content.js.',
+      summary: a.summary || 'Projet d’archive — présentation détaillée à venir.',
       body: a.body || ''
     };
   }
