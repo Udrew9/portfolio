@@ -1,0 +1,12 @@
+# Réglages locaux de l'éditeur / de Claude
+.claude/
+
+# Fichiers système
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Exports vidéo bruts (trop lourds pour GitHub : > 100 Mo par fichier interdit)
+*.mov
+*.mxf
+*.prproj

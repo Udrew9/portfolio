@@ -1,0 +1,448 @@
+/* ==========================================================================
+   MÉDIAS PROVISOIRES — compositions CSS "image arrêtée de motion design"
+   Remplacées automatiquement par vos posters / vidéos (voir content.js).
+   Chaque visuel reçoit --c1 --c2 --c3 et 3 <i> pour se composer.
+   ========================================================================== */
+
+.media-ph {
+  --stars:
+    radial-gradient(1px 1px at 12% 18%, rgba(255, 255, 255, 0.9), transparent 60%),
+    radial-gradient(1px 1px at 27% 64%, rgba(255, 255, 255, 0.55), transparent 60%),
+    radial-gradient(1.4px 1.4px at 41% 31%, rgba(255, 255, 255, 0.8), transparent 60%),
+    radial-gradient(1px 1px at 56% 82%, rgba(255, 255, 255, 0.5), transparent 60%),
+    radial-gradient(1px 1px at 68% 12%, rgba(255, 255, 255, 0.75), transparent 60%),
+    radial-gradient(1.6px 1.6px at 83% 44%, rgba(255, 255, 255, 0.9), transparent 60%),
+    radial-gradient(1px 1px at 91% 76%, rgba(255, 255, 255, 0.45), transparent 60%),
+    radial-gradient(1px 1px at 6% 88%, rgba(255, 255, 255, 0.6), transparent 60%),
+    radial-gradient(1px 1px at 36% 6%, rgba(255, 255, 255, 0.5), transparent 60%),
+    radial-gradient(1px 1px at 74% 58%, rgba(255, 255, 255, 0.35), transparent 60%);
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: size;
+  background: #060608;
+}
+
+/* vignette commune */
+.media-ph::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  background: radial-gradient(ellipse at center, transparent 48%, rgba(0, 0, 0, 0.6) 100%);
+  pointer-events: none;
+}
+
+.media-ph i {
+  position: absolute;
+  display: block;
+}
+
+/* Dans les cartes, l'animation ne tourne qu'au survol */
+.card .media-ph i,
+.card .media-ph::before {
+  animation-play-state: paused;
+}
+
+.card.is-hover .media-ph i,
+.card.is-hover .media-ph::before {
+  animation-play-state: running;
+}
+
+/* ---- 1. Liquide irisé ---------------------------------------------------- */
+.media-ph--liquid {
+  background: radial-gradient(ellipse at 50% 120%, #16161b, #050506 62%);
+}
+
+.media-ph--liquid i {
+  width: 72%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(34px);
+  mix-blend-mode: screen;
+  opacity: 0.9;
+  will-change: transform;
+  animation: blob-a 14s var(--ease-soft) infinite alternate;
+}
+
+.media-ph--liquid i:nth-child(1) {
+  top: -24%;
+  left: -12%;
+  background: radial-gradient(circle, var(--c1), transparent 66%);
+}
+
+.media-ph--liquid i:nth-child(2) {
+  top: 14%;
+  left: 38%;
+  background: radial-gradient(circle, var(--c2), transparent 66%);
+  animation-name: blob-b;
+  animation-duration: 17s;
+}
+
+.media-ph--liquid i:nth-child(3) {
+  top: 42%;
+  left: -6%;
+  background: radial-gradient(circle, var(--c3), transparent 66%);
+  animation-name: blob-c;
+  animation-duration: 20s;
+}
+
+.media-ph--liquid::before {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  z-index: 2;
+  background: repeating-radial-gradient(ellipse at 32% 42%, rgba(255, 255, 255, 0) 0 16px, rgba(255, 255, 255, 0.11) 19px, rgba(255, 255, 255, 0) 23px);
+  mix-blend-mode: overlay;
+  animation: spin 70s linear infinite;
+}
+
+/* ---- 2. Sphère chromée sur horizon --------------------------------------- */
+.media-ph--sphere {
+  background:
+    var(--stars),
+    linear-gradient(180deg, #08080b 0%, color-mix(in srgb, var(--c1) 20%, #08080b) 57.8%, #020203 58%, #0b0b0e 100%);
+}
+
+.media-ph--sphere i:nth-child(1),
+.media-ph--sphere i:nth-child(2) {
+  left: 50%;
+  width: min(34cqw, 54cqh);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 31% 25%, rgba(255, 255, 255, 0.98) 0 3%, rgba(255, 255, 255, 0) 15%),
+    radial-gradient(ellipse 110% 55% at 50% 104%, color-mix(in srgb, var(--c2) 55%, #dfe2e8) 0%, rgba(120, 124, 134, 0.5) 38%, transparent 62%),
+    radial-gradient(ellipse 150% 105% at 50% -4%, #ffffff 0%, #e1e3e8 26%, #9a9da5 47%, #222328 53%, #08080a 72%, #0c0c0e 100%);
+  box-shadow: inset -14px -22px 44px rgba(0, 0, 0, 0.55), inset 10px 12px 30px rgba(255, 255, 255, 0.2);
+}
+
+.media-ph--sphere i:nth-child(1) {
+  top: 58%;
+  transform: translate(-50%, -92%);
+  animation: float-y 6s var(--ease-soft) infinite alternate;
+}
+
+.media-ph--sphere i:nth-child(2) {
+  top: 58%;
+  transform: translate(-50%, 4%) scaleY(-1);
+  opacity: 0.22;
+  filter: blur(3px);
+  -webkit-mask: linear-gradient(0deg, #000, transparent 55%);
+  mask: linear-gradient(0deg, #000, transparent 55%);
+}
+
+.media-ph--sphere i:nth-child(3) {
+  left: 0;
+  right: 0;
+  top: 58%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--c2) 30%, #fff 50%, var(--c2) 70%, transparent);
+  box-shadow: 0 0 28px 2px color-mix(in srgb, var(--c2) 60%, transparent);
+}
+
+/* ---- 3. Anneaux concentriques -------------------------------------------- */
+.media-ph--rings {
+  background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--c2) 24%, #060608), #040405 62%);
+}
+
+.media-ph--rings::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 150%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: repeating-radial-gradient(circle, rgba(255, 255, 255, 0.18) 0 1px, transparent 1px 3.2cqh);
+  -webkit-mask: radial-gradient(circle, #000 14%, transparent 62%);
+  mask: radial-gradient(circle, #000 14%, transparent 62%);
+}
+
+.media-ph--rings i:nth-child(1) {
+  left: 50%;
+  top: 50%;
+  width: 130%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0 68%, color-mix(in srgb, var(--c1) 60%, #fff) 84%, transparent 100%);
+  mix-blend-mode: screen;
+  opacity: 0.55;
+  -webkit-mask: radial-gradient(circle, transparent 8%, #000 18%, transparent 62%);
+  mask: radial-gradient(circle, transparent 8%, #000 18%, transparent 62%);
+  transform: translate(-50%, -50%);
+  animation: spin-center 9s linear infinite;
+}
+
+.media-ph--rings i:nth-child(2) {
+  left: 50%;
+  top: 50%;
+  width: 15%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background:
+    radial-gradient(circle at 31% 25%, #fff 0 4%, rgba(255, 255, 255, 0) 18%),
+    radial-gradient(ellipse 150% 105% at 50% -4%, #ffffff 0%, #d9dbe0 30%, #8d9098 48%, #1d1e22 54%, #0a0a0c 100%);
+}
+
+.media-ph--rings i:nth-child(3) {
+  inset: 26% 8%;
+  border: 1px solid color-mix(in srgb, var(--c3) 55%, #ffffff);
+  border-radius: 50%;
+  transform: rotate(-16deg);
+  opacity: 0.7;
+}
+
+/* ---- 4. Studio : bandes lumineuses + capsule chromée --------------------- */
+.media-ph--strips {
+  background: linear-gradient(90deg, #040405, #0e0e11 50%, #040405);
+}
+
+.media-ph--strips::before {
+  content: "";
+  position: absolute;
+  inset: -10% -40%;
+  background: repeating-linear-gradient(90deg,
+      transparent 0 7%, rgba(255, 255, 255, 0.55) 8% 9.4%, transparent 10.8% 18.5%,
+      rgba(255, 255, 255, 0.2) 19.5% 20.1%, transparent 21.5% 30%);
+  filter: blur(2px);
+  transform: skewX(-12deg);
+  animation: strips-slide 10s linear infinite;
+}
+
+.media-ph--strips i:nth-child(1) {
+  left: 50%;
+  top: 14%;
+  bottom: 14%;
+  width: 22%;
+  z-index: 2;
+  border-radius: var(--radius-pill);
+  transform: translateX(-50%) rotate(-14deg);
+  background: linear-gradient(90deg, #0b0b0d 0%, #f2f3f5 16%, #4a4c53 30%, #ffffff 45%, #1b1c20 58%, #c9cbd1 76%, #0e0e10 100%);
+  animation: sway 7s var(--ease-soft) infinite alternate;
+}
+
+.media-ph--strips i:nth-child(2) {
+  left: 10%;
+  bottom: -40%;
+  width: 80%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--c3) 70%, transparent), transparent 62%);
+  filter: blur(20px);
+  opacity: 0.8;
+}
+
+.media-ph--strips i:nth-child(3) {
+  right: -10%;
+  top: -40%;
+  width: 60%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--c1) 60%, transparent), transparent 62%);
+  filter: blur(24px);
+  opacity: 0.6;
+}
+
+/* ---- 5. Sol en perspective + planète chromée ----------------------------- */
+.media-ph--grid {
+  background:
+    var(--stars),
+    linear-gradient(180deg, #030304 0%, #07070a 40%, color-mix(in srgb, var(--c2) 26%, #07070a) 54.8%, #030304 55%);
+}
+
+.media-ph--grid::before {
+  content: "";
+  position: absolute;
+  left: -60%;
+  right: -60%;
+  top: 55%;
+  height: 120%;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.32) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.32) 1px, transparent 1px);
+  background-size: 7cqh 7cqh;
+  transform-origin: 50% 0;
+  transform: perspective(220px) rotateX(72deg);
+  -webkit-mask: linear-gradient(180deg, transparent, #000 35%);
+  mask: linear-gradient(180deg, transparent, #000 35%);
+  animation: grid-run 2.4s linear infinite;
+}
+
+.media-ph--grid i:nth-child(1) {
+  left: 50%;
+  top: 55%;
+  width: 38%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(180deg, #ffffff 0%, #dfe1e6 30%, color-mix(in srgb, var(--c2) 45%, #8d9098) 48%, #1d1e22 50%);
+  -webkit-mask: linear-gradient(180deg, #000 50%, transparent 50%);
+  mask: linear-gradient(180deg, #000 50%, transparent 50%);
+}
+
+.media-ph--grid i:nth-child(2) {
+  left: 0;
+  right: 0;
+  top: 55%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #fff 50%, transparent);
+  box-shadow: 0 0 34px 3px color-mix(in srgb, var(--c2) 55%, transparent);
+}
+
+.media-ph--grid i:nth-child(3) {
+  left: 50%;
+  top: 55%;
+  width: 70%;
+  height: 30%;
+  transform: translate(-50%, -100%);
+  background: radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--c3) 40%, transparent), transparent 70%);
+  filter: blur(10px);
+}
+
+/* ---- 6. Typographie cinétique ------------------------------------------- */
+.media-ph--type {
+  background: radial-gradient(ellipse at 72% 28%, color-mix(in srgb, var(--c1) 26%, #060608), #040405 70%);
+}
+
+.media-ph--type::before {
+  content: attr(data-glyph);
+  position: absolute;
+  left: 5%;
+  bottom: -14%;
+  z-index: 2;
+  font-family: var(--font-sans);
+  font-size: 92cqh;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.07em;
+  background: var(--chrome);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: drift-x 12s var(--ease-soft) infinite alternate;
+}
+
+.media-ph--type i:nth-child(1) {
+  left: 6%;
+  right: 6%;
+  top: 14%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.media-ph--type i:nth-child(2) {
+  right: 7%;
+  top: 20%;
+  width: 16%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+  animation: float-y 5s var(--ease-soft) infinite alternate;
+}
+
+.media-ph--type i:nth-child(3) {
+  right: -20%;
+  bottom: -30%;
+  width: 80%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--c3) 55%, transparent), transparent 62%);
+  filter: blur(26px);
+}
+
+/* ---- 7. Orbite ----------------------------------------------------------- */
+.media-ph--orbit {
+  background:
+    var(--stars),
+    radial-gradient(circle at 62% 46%, color-mix(in srgb, var(--c3) 24%, #050506), #030304 62%);
+}
+
+.media-ph--orbit i:nth-child(1) {
+  left: 60%;
+  top: 48%;
+  width: 30%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background:
+    radial-gradient(circle at 30% 26%, #fff 0 3%, rgba(255, 255, 255, 0) 16%),
+    radial-gradient(ellipse 110% 55% at 50% 104%, color-mix(in srgb, var(--c1) 50%, #dfe2e8) 0%, transparent 60%),
+    radial-gradient(ellipse 150% 105% at 50% -4%, #ffffff 0%, #e1e3e8 26%, #9a9da5 47%, #222328 53%, #08080a 72%, #0c0c0e 100%);
+  box-shadow: inset -12px -18px 40px rgba(0, 0, 0, 0.6);
+}
+
+.media-ph--orbit i:nth-child(2) {
+  left: 60%;
+  top: 48%;
+  width: 66%;
+  height: 18%;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotate(-14deg);
+}
+
+.media-ph--orbit i:nth-child(3) {
+  left: 60%;
+  top: 48%;
+  width: 4.5%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, #8d9098 55%, #1b1c20);
+  transform: translate(-50%, -50%);
+  /* deux sinusoïdes déphasées = trajectoire elliptique */
+  animation:
+    orbit-x 4.5s ease-in-out infinite alternate,
+    orbit-y 4.5s ease-in-out -2.25s infinite alternate;
+}
+
+/* ---- Keyframes propres aux médias ---------------------------------------- */
+@keyframes blob-a {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(22%, 18%) scale(1.15); }
+}
+
+@keyframes blob-b {
+  0% { transform: translate(0, 0) scale(1.1); }
+  100% { transform: translate(-26%, 12%) scale(0.9); }
+}
+
+@keyframes blob-c {
+  0% { transform: translate(0, 0) scale(0.95); }
+  100% { transform: translate(30%, -20%) scale(1.2); }
+}
+
+@keyframes strips-slide {
+  to { transform: skewX(-12deg) translateX(30%); }
+}
+
+@keyframes sway {
+  0% { transform: translateX(-50%) rotate(-14deg); }
+  100% { transform: translateX(-46%) rotate(-4deg); }
+}
+
+@keyframes grid-run {
+  to { background-position: 0 7cqh, 0 0; }
+}
+
+@keyframes drift-x {
+  to { transform: translateX(-6%); }
+}
+
+@keyframes spin-center {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes orbit-x {
+  from { left: 28%; }
+  to { left: 92%; }
+}
+
+@keyframes orbit-y {
+  from { top: 39%; }
+  to { top: 57%; }
+}

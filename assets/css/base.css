@@ -1,0 +1,457 @@
+/* ==========================================================================
+   BASE — utilitaires, typographie, matériaux, boutons, curseur
+   ========================================================================== */
+
+/* ---- Conteneurs -------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.container--narrow {
+  max-width: calc(var(--container-narrow) + var(--gutter) * 2);
+}
+
+.section {
+  position: relative;
+  z-index: var(--z-content);
+  padding-block: var(--section-pad);
+}
+
+/* ---- Micro-typographie ------------------------------------------------- */
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  line-height: 1.36;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ash-mist);
+}
+
+.label--light {
+  color: var(--silver-200);
+}
+
+.muted {
+  color: var(--felt-gray);
+}
+
+.lead {
+  font-size: var(--text-lead);
+  line-height: 1.5;
+  color: var(--silver-300);
+  max-width: 46ch;
+}
+
+.serif-i {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Titres "chuchotés" : grandes tailles, graisse 300, interlignage serré */
+.h-display,
+.h-xl,
+.h-lg,
+.h-md {
+  font-weight: var(--w-whisper);
+  letter-spacing: -0.035em;
+}
+
+.h-display {
+  font-size: var(--text-display);
+  line-height: 0.86;
+  letter-spacing: -0.055em;
+}
+
+.h-xl {
+  font-size: var(--text-heading-lg);
+  line-height: 0.92;
+}
+
+.h-lg {
+  font-size: var(--text-heading);
+  line-height: 1.02;
+}
+
+.h-md {
+  font-size: var(--text-heading-sm);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+/* ---- Texte chromé ------------------------------------------------------ */
+.chrome-text {
+  background-image: var(--chrome-sweep), var(--chrome);
+  background-size: 260% 100%, 100% 100%;
+  background-position: 160% 0, 0 0;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  transition: background-position var(--dur-l) var(--ease-out);
+}
+
+.chrome-text--soft {
+  background-image: var(--chrome-sweep), var(--chrome-soft);
+}
+
+/* Le reflet balaie le mot au survol / à l'apparition */
+.chrome-text.is-swept,
+.chrome-text:hover,
+a:hover .chrome-text,
+button:hover .chrome-text {
+  background-position: -60% 0, 0 0;
+}
+
+@keyframes chrome-sweep-loop {
+  0%, 55% { background-position: 160% 0, 0 0; }
+  100% { background-position: -60% 0, 0 0; }
+}
+
+.chrome-text--loop {
+  animation: chrome-sweep-loop 6s var(--ease-soft) infinite;
+}
+
+/* Texte en contour métallique (marquee) */
+.outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.32);
+}
+
+/* ---- Effet "roll" lettre à lettre (nav, boutons) ------------------------- */
+.roll {
+  display: inline-flex;
+  overflow: hidden;
+  line-height: 1.25em;
+  height: 1.25em;
+  vertical-align: top;
+  white-space: nowrap;
+}
+
+.roll .rc {
+  display: inline-block;
+  white-space: pre;
+  text-shadow: 0 1.25em 0 currentColor;
+  transition: transform var(--dur-s) var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 16ms);
+}
+
+.is-rollable:hover .roll .rc,
+.is-rollable:focus-visible .roll .rc {
+  transform: translateY(-1.25em);
+}
+
+/* ---- Boutons pilule ---------------------------------------------------- */
+.btn {
+  --btn-pad-y: 11px;
+  --btn-pad-x: 28px;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: var(--btn-pad-y) var(--btn-pad-x);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  line-height: 1.25;
+  letter-spacing: 0.005em;
+  color: var(--paper);
+  overflow: hidden;
+  white-space: nowrap;
+  transition:
+    color var(--dur-s) var(--ease-out),
+    border-color var(--dur-s) var(--ease-out),
+    transform var(--dur-m) var(--ease-out);
+}
+
+/* remplissage chromé qui monte depuis le bas */
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  background: var(--chrome-soft);
+  border-radius: inherit;
+  transform: translateY(102%);
+  transition: transform var(--dur-m) var(--ease-out);
+}
+
+.btn:hover,
+.btn:focus-visible {
+  color: var(--obsidian);
+  border-color: rgba(255, 255, 255, 0.85);
+}
+
+.btn:hover::before,
+.btn:focus-visible::before {
+  transform: translateY(0);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  transition: transform var(--dur-m) var(--ease-out);
+}
+
+.btn:hover .btn__icon {
+  transform: translateX(3px) rotate(-45deg);
+}
+
+.btn__icon--play {
+  width: 22px;
+  height: 22px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+.btn:hover .btn__icon--play {
+  transform: scale(1.1);
+}
+
+/* Pilule pleine chromée (CTA) */
+.btn--chrome {
+  color: var(--obsidian);
+  border-color: transparent;
+  background: var(--chrome-soft);
+}
+
+.btn--chrome::before {
+  background: var(--paper);
+}
+
+.btn--lg {
+  --btn-pad-y: 16px;
+  --btn-pad-x: 36px;
+  font-size: 15px;
+}
+
+.btn--sm {
+  --btn-pad-y: 8px;
+  --btn-pad-x: 18px;
+  font-size: 13px;
+}
+
+/* ---- Tags / pilules d'info -------------------------------------------- */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 13px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--silver-300);
+  white-space: nowrap;
+}
+
+.status-dot {
+  position: relative;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--paper);
+  flex: none;
+}
+
+.status-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  animation: pulse-ring 2.4s var(--ease-out) infinite;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.4); opacity: 1; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+/* ---- Lien avec flèche -------------------------------------------------- */
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--silver-200);
+  transition: color var(--dur-xs) ease;
+}
+
+.arrow-link svg {
+  width: 14px;
+  height: 14px;
+  transition: transform var(--dur-m) var(--ease-out);
+}
+
+.arrow-link:hover {
+  color: var(--paper);
+}
+
+.arrow-link:hover svg {
+  transform: translate(3px, -3px);
+}
+
+/* ---- Grain filmique global -------------------------------------------- */
+.grain {
+  position: fixed;
+  inset: -50%;
+  z-index: calc(var(--z-cursor) - 1);
+  pointer-events: none;
+  opacity: 0.075;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain-shift 0.9s steps(6) infinite;
+}
+
+@keyframes grain-shift {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-4%, 3%); }
+  40% { transform: translate(3%, -5%); }
+  60% { transform: translate(-6%, -2%); }
+  80% { transform: translate(5%, 4%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* ---- Champ d'étoiles (profondeur) --------------------------------------- */
+.stars {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-stars);
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ---- Lien d'évitement --------------------------------------------------- */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: calc(var(--z-loader) + 1);
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--paper);
+  color: var(--obsidian);
+  font-size: 13px;
+  transform: translateY(-160%);
+  transition: transform var(--dur-s) var(--ease-out);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* ---- Curseur personnalisé (pointeurs fins uniquement) -------------------- */
+.cursor {
+  display: none;
+}
+
+html.has-cursor .cursor {
+  display: block;
+}
+
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+
+.cursor__dot,
+.cursor__ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-cursor);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.cursor__dot span {
+  display: block;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--paper);
+  mix-blend-mode: difference;
+  transition: transform var(--dur-xs) var(--ease-out), opacity var(--dur-xs) ease;
+}
+
+.cursor__ring-inner {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  margin: -19px 0 0 -19px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  transition:
+    transform var(--dur-m) var(--ease-out),
+    border-color var(--dur-xs) ease,
+    opacity var(--dur-xs) ease;
+}
+
+.cursor__bubble {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  margin: -48px 0 0 -48px;
+  border-radius: 50%;
+  background: var(--chrome-soft);
+  color: var(--obsidian);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transform: scale(0);
+  transition: transform var(--dur-m) var(--ease-out);
+}
+
+.cursor.is-hover .cursor__ring-inner {
+  transform: scale(1.7);
+  border-color: rgba(255, 255, 255, 0.85);
+}
+
+.cursor.is-hover .cursor__dot span {
+  transform: scale(0.4);
+}
+
+.cursor.is-view .cursor__ring-inner {
+  transform: scale(0.6);
+  opacity: 0;
+}
+
+.cursor.is-view .cursor__bubble {
+  transform: scale(1);
+}
+
+.cursor.is-view .cursor__dot span {
+  opacity: 0;
+}
+
+.cursor.is-down .cursor__ring-inner {
+  transform: scale(0.75);
+}
+
+.cursor.is-hidden .cursor__dot span,
+.cursor.is-hidden .cursor__ring-inner {
+  opacity: 0;
+}
