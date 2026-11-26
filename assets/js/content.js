@@ -5,8 +5,9 @@
    Pour chaque projet :
    - video  : chemin d'un .mp4 court et muet joué au survol (ex. "assets/video/aurora-preview.mp4")
    - poster : image affichée à la place du visuel provisoire (ex. "assets/img/aurora.jpg")
-   - embed  : lien d'intégration Vimeo/YouTube affiché dans l'étude de cas
-              (ex. "https://player.vimeo.com/video/123456789")
+   - embed  : lien YouTube ou Vimeo du film complet, collé tel quel
+              (ex. "https://youtu.be/XXXXXXXXXXX" ou "https://www.youtube.com/watch?v=XXXXXXXXXXX")
+              Les vidéos YouTube "non répertoriées" fonctionnent très bien.
    Si ces champs sont vides, un visuel CSS provisoire est généré
    (variant : liquid | sphere | rings | strips | grid | type | orbit).
    ========================================================================== */
@@ -17,7 +18,7 @@ window.SITE_CONTENT = {
   showreel: {
     src: '',            // ex. "assets/video/showreel.mp4"
     preview: '',        // ex. "assets/video/showreel-preview.mp4" (boucle muette dans le cadre)
-    embed: '',          // ex. "https://player.vimeo.com/video/123456789?autoplay=1"
+    embed: '',          // ex. "https://youtu.be/XXXXXXXXXXX" (lien YouTube collé tel quel)
     duration: '00:02:14:08'
   },
 
@@ -25,8 +26,8 @@ window.SITE_CONTENT = {
     { id: 'all', label: 'Tout' },
     { id: 'pub', label: 'Publicité' },
     { id: 'clip', label: 'Clip' },
-    { id: 'motion', label: 'Motion design' },
-    { id: 'doc', label: 'Documentaire' }
+    { id: 'doc', label: 'Documentaire' },
+    { id: 'social', label: 'Réseaux sociaux' }
   ],
 
   projects: [
@@ -75,8 +76,8 @@ window.SITE_CONTENT = {
       id: 'signal',
       title: 'Signal',
       client: 'Kinetik — Sport',
-      category: 'motion',
-      categoryLabel: 'Motion design',
+      category: 'social',
+      categoryLabel: 'Réseaux sociaux',
       year: 2025,
       duration: '00:00:30:00',
       role: 'Direction motion, animation 3D',
@@ -134,21 +135,21 @@ window.SITE_CONTENT = {
     {
       id: 'lumen',
       title: 'Lumen 24',
-      client: 'Festival Lumen — Habillage',
-      category: 'motion',
-      categoryLabel: 'Motion design',
+      client: 'Festival Lumen — Réseaux sociaux',
+      category: 'social',
+      categoryLabel: 'Réseaux sociaux',
       year: 2023,
       duration: '00:00:20:00',
-      role: 'Identité animée, génériques',
-      format: '16:9 — DCP',
+      role: 'Teasers verticaux, motion design',
+      format: '9:16 · 1:1 · 4:5',
       layout: 'w4',
       ratio: '4 / 5',
       variant: 'type',
       glyph: 'L',
       palette: ['#ffe08a', '#ff7a59', '#5a1e3c'],
       video: '', poster: '', embed: '',
-      summary: 'Identité animée et générique d’ouverture d’un festival de courts-métrages.',
-      body: 'Un système typographique cinétique décliné en génériques, bumpers et habillage d’écran. Chaque lettre du logo est un objet 3D qui capte la lumière différemment selon la séance.',
+      summary: 'Série de teasers verticaux et d’animations typographiques pour la communication d’un festival de courts-métrages.',
+      body: 'Douze formats courts pensés pour le scroll : une accroche dans la première seconde, un rythme calé sur le son, une typographie cinétique déclinée en 9:16, 1:1 et 4:5.',
       credits: [['Direction artistique', 'Alexandre Sebag'], ['Motion design', 'Alexandre Sebag'], ['Musique', 'À compléter']],
       stills: [['type', ['#ffe08a', '#ff7a59', '#5a1e3c'], 'L'], ['rings', ['#ff7a59', '#ffe08a', '#5a1e3c']], ['grid', ['#5a1e3c', '#ff7a59', '#ffe08a']]]
     }

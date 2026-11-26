@@ -128,6 +128,23 @@
     return words;
   };
 
+  /* ---- Lien YouTube / Vimeo -> URL d'intégration ------------------------------ */
+  /* Accepte youtu.be/ID, youtube.com/watch?v=ID, /shorts/ID, vimeo.com/123(/hash) */
+  Site.toEmbed = function (url, autoplay) {
+    if (!url) return '';
+    var m = /(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/.exec(url);
+    if (m) {
+      return 'https://www.youtube-nocookie.com/embed/' + m[1] +
+        '?rel=0&modestbranding=1&playsinline=1&color=white' + (autoplay ? '&autoplay=1' : '');
+    }
+    m = /vimeo\.com\/(?:video\/)?(\d+)(?:\/([\da-f]+))?/.exec(url);
+    if (m) {
+      return 'https://player.vimeo.com/video/' + m[1] + '?' + (m[2] ? 'h=' + m[2] + '&' : '') +
+        'title=0&byline=0&portrait=0&dnt=1' + (autoplay ? '&autoplay=1' : '');
+    }
+    return url;
+  };
+
   /* ---- Visuel provisoire (si aucun poster / vidéo) --------------------------- */
   Site.mediaPlaceholder = function (variant, palette, glyph) {
     var p = palette || ['#a0e0ab', '#ffac2e', '#a52d25'];

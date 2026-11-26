@@ -276,7 +276,7 @@
 
   function caseMediaHTML(p) {
     if (p.embed) {
-      return '<iframe src="' + esc(p.embed) + '" title="' + esc(p.title) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
+      return '<iframe src="' + esc(Site.toEmbed(p.embed)) + '" title="' + esc(p.title) + '" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>';
     }
     if (p.video) return '<video src="' + esc(p.video) + '" controls playsinline preload="metadata"' + (p.poster ? ' poster="' + esc(p.poster) + '"' : '') + '></video>';
     return visual(p, 'case__visual') +

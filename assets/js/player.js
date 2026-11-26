@@ -54,9 +54,9 @@
       player.classList.add('has-embed');
       if (!qs('iframe', stage)) {
         var f = document.createElement('iframe');
-        f.src = C.embed;
+        f.src = Site.toEmbed(C.embed, true);
         f.title = 'Showreel';
-        f.allow = 'autoplay; fullscreen; picture-in-picture';
+        f.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
         f.setAttribute('allowfullscreen', '');
         stage.appendChild(f);
       }

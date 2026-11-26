@@ -28,7 +28,7 @@ Puis ouvrir http://localhost:5173/ — un serveur local est nécessaire pour le 
   id: 'mon-projet',
   title: 'Mon projet',
   client: 'Client — Secteur',
-  category: 'pub',              // pub | clip | motion | doc (voir filters)
+  category: 'pub',              // pub | clip | doc | social (voir filters)
   categoryLabel: 'Publicité',
   year: 2026,
   duration: '00:01:00:00',
@@ -38,7 +38,7 @@ Puis ouvrir http://localhost:5173/ — un serveur local est nécessaire pour le 
   ratio: '16 / 10',
   poster: 'assets/img/mon-projet.jpg',             // image de couverture
   video: 'assets/video/mon-projet-preview.mp4',    // boucle muette (5–10 s) jouée au survol
-  embed: 'https://player.vimeo.com/video/123456789', // film complet dans l'étude de cas
+  embed: 'https://youtu.be/XXXXXXXXXXX',          // film complet : lien YouTube (ou Vimeo) collé tel quel
   summary: '…', body: '…',
   credits: [['Réalisation', '…']],
   stills: [['sphere', ['#fff', '#aaa', '#333']]]
