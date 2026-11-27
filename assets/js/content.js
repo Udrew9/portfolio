@@ -25,8 +25,8 @@ window.SITE_CONTENT = {
   showreel: {
     src: '',            // ex. "assets/video/showreel.mp4"
     preview: '',        // ex. "assets/video/showreel-preview.mp4" (boucle muette dans le cadre)
-    embed: '',          // ex. "https://youtu.be/XXXXXXXXXXX" (lien YouTube collé tel quel)
-    duration: '00:02:14:08'
+    embed: 'https://www.youtube.com/watch?v=kMao0siYaLc',
+    duration: '00:02:22:00'
   },
 
   filters: [
@@ -38,6 +38,28 @@ window.SITE_CONTENT = {
   ],
 
   projects: [
+    {
+      id: 'eric-flag',
+      title: 'Eric Flag',
+      client: 'Eric Flag — Équipement sportif',
+      category: 'pub',
+      categoryLabel: 'Branding',
+      year: 2026,
+      duration: '00:00:45:00',
+      role: 'Montage, motion design',
+      format: '16:9',
+      layout: 'w7',
+      ratio: '16 / 10',
+      variant: 'strips',
+      palette: ['#f2f2f4', '#c9cbd1', '#5e6068'],
+      video: '',
+      poster: 'https://i.ytimg.com/vi/oFhniF_CpOg/maxresdefault.jpg',
+      embed: 'https://youtu.be/oFhniF_CpOg',
+      summary: 'Vidéo de présentation d’un équipement sportif pour la marque Eric Flag.',
+      body: 'Un film de marque pensé pour mettre le produit en valeur : un rythme calé sur le mouvement, des plans qui détaillent la matière et l’usage, et un habillage sobre au service de l’identité de la marque.',
+      credits: [['Client', 'Eric Flag'], ['Montage', 'Alexandre Sebag'], ['Motion design', 'Alexandre Sebag']],
+      stills: []
+    },
     {
       id: 'aurora',
       title: 'Aurora',
