@@ -635,3 +635,8 @@ body.is-past-hero .hud {
   background-size: 100% 100%;
   background-position: 0 0;
 }
+
+/* titre du hero un peu plus compact que le display global */
+.hero__title {
+  font-size: clamp(46px, 9.6vw, 176px);
+}
